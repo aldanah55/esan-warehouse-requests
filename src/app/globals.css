@@ -174,3 +174,119 @@ input:focus, select:focus, textarea:focus {
     display: none;
   }
 }
+
+/* ESAN Official Brand Colors */
+:root {
+  --ink: #4E606E;
+  --muted: #657985;
+  --line: #E0E7EB;
+  --bg: #F4F7F8;
+  --green: #526D7B;
+  --green2: #E5ECEF;
+  --blue: #7F99A6;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button {
+  background: #526D7B;
+}
+
+button:hover {
+  background: #405663;
+}
+
+.logo, .sidebar-logo {
+  background: #7F99A6;
+}
+
+.welcome {
+  background: linear-gradient(120deg, #526D7B, #7F99A6);
+  color: white;
+}
+
+.welcome p {
+  color: #FFFFFF;
+}
+
+.stat strong {
+  color: #526D7B;
+}
+
+.sidebar {
+  border-color: #E0E7EB;
+}
+
+.sidebar-brand strong {
+  color: #4E606E;
+}
+
+.sidebar-brand small,
+.sidebar-caption,
+.sidebar-footer {
+  color: #657985;
+}
+
+.sidebar-link {
+  color: #4E606E;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #E5ECEF;
+  color: #405663;
+}
+
+.secondary {
+  background: #E5ECEF;
+  color: #4E606E;
+}
+
+input, select, textarea {
+  border-color: #D6E0E5;
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #7F99A6;
+  box-shadow: 0 0 0 3px #E5ECEF;
+}
+
+.note {
+  background: #F4F7F8;
+}
+
+
+.esan-logo {
+  width: 125px;
+  height: 65px;
+  flex-shrink: 0;
+  background-image: url('/esan-logo.jpg');
+  background-size: 250%;
+  background-position: center;
+  background-repeat: no-repeat;
+  border-radius: 8px;
+}
+
+.login .esan-logo {
+  width: 150px;
+  height: 85px;
+}
+
+
+.esan-logo {
+  background-image: url('/esan-logo.png');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  width: 125px;
+  height: 65px;
+}
+
+
+.topbar .esan-logo {
+  display: none;
+}
+

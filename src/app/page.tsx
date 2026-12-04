@@ -62,13 +62,28 @@ export default function Home() {
   async function createRequest(e: React.FormEvent) {
     e.preventDefault(); if (!session) return;
     setBusy(true); setMessage("");
-    const {error} = await supabase.from("purchase_requests").insert({
+    const {data: created, error} = await supabase.from("purchase_requests").insert({
       item_name: form.item_name.trim(), quantity: Number(form.quantity), unit: form.unit,
       needed_by: form.needed_by || null, priority: form.priority, notes: form.notes || null,
       requester_email: session.user.email
-    });
+    }).select("id").single();
     if (error) setMessage("لم يتم حفظ الطلب: " + error.message);
-    else { setForm({item_name:"",quantity:"1",unit:"حبة",needed_by:"",priority:"normal",notes:""}); setMessage("تم إرسال الطلب للمدير."); await load(); }
+    else { setForm({item_name:"",quantity:"1",unit:"حبة",needed_by:"",priority:"normal",notes:""}); setMessage("تم حفظ الطلب.");
+      try {
+        const response = await fetch("/api/notifications", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ requestId: String(created.id) })
+        });
+        setMessage(response.ok
+          ? "تم حفظ الطلب وإرسال إشعار تجريبي للمستودع."
+          : "تم حفظ الطلب، لكن تعذر إرسال الإشعار.");
+      } catch {
+        setMessage("تم حفظ الطلب، لكن تعذر إرسال الإشعار.");
+      }
+      await load(); }
     setBusy(false);
   }
   async function updateRequest(id: string, patch: Partial<RequestRow>) {
@@ -83,7 +98,7 @@ export default function Home() {
 
   if (loading) return <main className="shell"><p>جاري تحميل النظام...</p></main>;
   if (!session) return <main className="login shell">
-    <div className="brand"><div className="logo">W</div><div><h1>Warehouse Requests</h1><p>نظام طلبات شراء المستودع</p></div></div>
+    <div className="brand"><div className="esan-logo" role="img" aria-label="ESAN"></div><div><h1>Warehouse Requests</h1><p>نظام طلبات شراء المستودع</p></div></div>
     <section className="panel login-panel"><h2>تسجيل الدخول</h2><p className="muted">الدخول مخصص للمستخدمين المعتمدين فقط.</p>
       <form onSubmit={signIn} className="stack">
         <label>البريد الإلكتروني<input type="email" required value={email} onChange={e=>setEmail(e.target.value)} /></label>
@@ -94,13 +109,13 @@ export default function Home() {
   </main>;
 
   return <main className="shell">
-    <header className="topbar"><div className="brand"><div className="logo">W</div><div><h1>Warehouse Requests</h1><p>نظام طلبات شراء المستودع</p></div></div>
+    <header className="topbar"><div className="brand"><div className="esan-logo" role="img" aria-label="ESAN"></div><div><h1>Warehouse Requests</h1><p>نظام طلبات شراء المستودع</p></div></div>
       <div className="user"><span>{session.user.email}<small>{isManager?"المدير":"مقدمة الطلب"}</small></span><button className="secondary" onClick={signOut}>خروج</button></div>
     </header>
     <div className="dashboard-layout">
       <aside className="sidebar">
         <div className="sidebar-brand">
-          <div className="sidebar-logo">E</div>
+          <div className="esan-logo" role="img" aria-label="ESAN"></div>
           <div><strong>ESAN</strong><small>Warehouse System</small></div>
         </div>
         <p className="sidebar-caption">القائمة الرئيسية</p>
