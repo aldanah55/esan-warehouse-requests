@@ -1,0 +1,176 @@
+:root{--ink:#17211d;--muted:#6b7771;--line:#e4eae6;--bg:#f5f8f6;--green:#176b4b;--green2:#e8f4ed;--amber:#fff4dc;--red:#ffeded}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,Tahoma,sans-serif}button,input,select,textarea{font:inherit}button{background:var(--green);color:white;border:0;border-radius:10px;padding:12px 18px;cursor:pointer;font-weight:700}button:disabled{opacity:.6;cursor:wait}.secondary{background:#edf2ef;color:var(--ink);padding:9px 14px}.shell{max-width:1050px;margin:auto;padding:26px 20px}.topbar,.brand,.user,.welcome,.section-head,.request-head{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{justify-content:flex-start}.logo{width:46px;height:46px;border-radius:14px;background:var(--green);color:white;display:grid;place-items:center;font-size:23px;font-weight:800}.brand h1{font-size:19px;margin:0}.brand p,.welcome p,.muted{margin:5px 0 0;color:var(--muted);font-size:13px}.user{font-size:12px;color:var(--muted)}.user small{display:block;margin-top:4px}.welcome{margin:28px 0 16px}.welcome h2{margin:0;font-size:23px}.live{font-size:12px;color:var(--green);background:var(--green2);padding:8px 12px;border-radius:20px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:18px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:16px;padding:18px}.stat span{display:block;color:var(--muted);font-size:13px}.stat strong{display:block;font-size:27px;margin-top:7px}.panel{margin:16px 0}.panel h2{font-size:17px;margin:0 0 16px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.stack{display:grid;gap:14px}label{display:grid;gap:7px;font-size:13px;font-weight:700}input,select,textarea{width:100%;border:1px solid #d9e2dc;background:white;border-radius:9px;padding:11px;color:var(--ink);min-width:0}textarea{min-height:75px;resize:vertical}.wide{grid-column:1/-1}.section-head{margin-bottom:14px}.section-head h2{margin:0}.section-head select{max-width:170px}.request-list{display:grid;gap:12px}.request{border:1px solid var(--line);border-radius:13px;padding:15px}.request-head h3{margin:6px 0 0;font-size:17px}.request-no{font-size:11px;color:var(--muted)}.status{font-size:12px;padding:7px 10px;border-radius:20px;background:#edf1ee}.status.ordered{background:var(--green2);color:var(--green)}.status.delayed{background:var(--red);color:#a22}.status.in_progress{background:var(--amber);color:#8b5b00}.details{display:flex;flex-wrap:wrap;gap:10px 18px;color:var(--muted);font-size:12px;margin-top:14px}.details b{color:var(--ink)}.note{font-size:13px;background:#f7f9f8;padding:9px;border-radius:8px}.manager-actions{border-top:1px solid var(--line);padding-top:13px;margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:12px}.whatsapp{grid-column:1/-1;color:var(--green);font-size:13px;text-decoration:none;font-weight:700}.notice{background:var(--green2);color:var(--green);padding:12px;border-radius:10px;font-size:13px}.empty{text-align:center;color:var(--muted);padding:25px}.login{min-height:100vh;display:grid;align-content:center;gap:28px;max-width:520px}.login-panel{padding:25px}footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}.login .brand{justify-content:center}
+@media(max-width:650px){.shell{padding:18px 13px}.topbar{align-items:flex-start}.user{flex-direction:column;align-items:flex-end}.stats{gap:7px}.stat{padding:13px}.stat strong{font-size:23px}.form-grid,.manager-actions{grid-template-columns:1fr}.wide,.whatsapp{grid-column:auto}.details{display:grid;grid-template-columns:1fr 1fr}.welcome{margin-top:22px}}
+
+/* ESAN Brand Identity */
+:root {
+  --ink: #18364a;
+  --muted: #718797;
+  --line: #e5edf2;
+  --bg: #f4f8fb;
+  --green: #168fc2;
+  --green2: #e8f5fb;
+  --blue: #168fc2;
+}
+
+body {
+  background: #f4f8fb;
+  color: #18364a;
+}
+
+button {
+  background: #168fc2;
+}
+
+button:hover {
+  background: #116b96;
+}
+
+.logo {
+  background: linear-gradient(145deg, #23a5d5, #1175a5);
+}
+
+.stat strong {
+  color: #168fc2;
+}
+
+.welcome {
+  background: linear-gradient(115deg, #1175a5, #20a4d1);
+  color: white;
+  border-radius: 17px;
+  padding: 25px 28px;
+}
+
+.panel, .stat, .topbar {
+  box-shadow: 0 8px 28px rgba(24, 72, 100, .06);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: #168fc2;
+  outline: none;
+}
+
+
+/* ESAN Dashboard Sidebar */
+.dashboard-layout {
+  display: grid;
+  grid-template-columns: 245px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  direction: rtl;
+  margin-top: 22px;
+}
+
+.sidebar {
+  background: #fff;
+  border: 1px solid #e5edf2;
+  border-radius: 18px;
+  padding: 22px 16px;
+  min-height: 430px;
+  position: sticky;
+  top: 20px;
+  box-shadow: 0 8px 28px rgba(24, 72, 100, .06);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid #edf2f5;
+}
+
+.sidebar-logo {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #23a5d5, #1175a5);
+  color: white;
+  font-size: 23px;
+  font-weight: bold;
+}
+
+.sidebar-brand strong,
+.sidebar-brand small {
+  display: block;
+}
+
+.sidebar-brand strong {
+  color: #18364a;
+  font-size: 17px;
+}
+
+.sidebar-brand small {
+  color: #718797;
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.sidebar-caption {
+  color: #91a1ad;
+  font-size: 12px;
+  margin: 24px 8px 12px;
+}
+
+.sidebar-nav {
+  display: grid;
+  gap: 8px;
+}
+
+.sidebar-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: #536b7b;
+  font-size: 14px;
+  transition: .2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #e8f5fb;
+  color: #168fc2;
+}
+
+.sidebar-footer {
+  border-top: 1px solid #edf2f5;
+  margin-top: 35px;
+  padding-top: 18px;
+  color: #91a1ad;
+  font-size: 11px;
+}
+
+.dashboard-content {
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .dashboard-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    min-height: auto;
+    position: static;
+  }
+
+  .sidebar-nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .sidebar-link {
+    justify-content: center;
+    gap: 5px;
+    padding: 11px 5px;
+    font-size: 12px;
+  }
+
+  .sidebar-footer {
+    display: none;
+  }
+}
