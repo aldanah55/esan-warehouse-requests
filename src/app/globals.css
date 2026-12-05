@@ -290,3 +290,164 @@ input:focus, select:focus, textarea:focus {
   display: none;
 }
 
+
+/* ESAN Version 2.0 */
+
+.shell {
+  max-width: 1440px;
+}
+
+.stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.stat {
+  padding: 22px;
+  border-radius: 16px;
+}
+
+.stat strong {
+  font-size: 32px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.analytics-card h3 {
+  margin: 0 0 22px;
+  font-size: 16px;
+}
+
+.chart-row {
+  margin-bottom: 18px;
+}
+
+.chart-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 9px;
+  font-size: 13px;
+}
+
+.chart-track {
+  height: 12px;
+  background: #E5ECEF;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  background: #7F99A6;
+  border-radius: 20px;
+  transition: width .3s;
+}
+
+.item-card {
+  background: #F4F7F8;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  gap: 12px;
+}
+
+.item-fields {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 12px;
+}
+
+.item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-item {
+  width: 100%;
+  background: white;
+  color: #526D7B;
+  border: 1px dashed #7F99A6;
+}
+
+.add-item:hover {
+  background: #E5ECEF;
+}
+
+.remove-item {
+  background: #FFEDED;
+  color: #A94444;
+  padding: 7px 12px;
+}
+
+.status.received {
+  background: #E3F3E9;
+  color: #28764D;
+}
+
+.receive-button {
+  background: #28764D;
+  margin-top: 12px;
+}
+
+.request-items {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.request-item {
+  display: flex;
+  justify-content: space-between;
+  background: #F4F7F8;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.filters select,
+.filters input {
+  flex: 1;
+  min-width: 120px;
+}
+
+@media (max-width: 760px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .item-fields {
+    grid-template-columns: 1fr;
+  }
+
+  .stat {
+    padding: 15px;
+  }
+
+  .stat strong {
+    font-size: 26px;
+  }
+}
+
